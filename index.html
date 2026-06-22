@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Guru TIK & Tutor Coding</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3b82f6', 
+                        secondary: '#1e40af', 
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-light text-slate-800 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#beranda" class="text-2xl font-bold text-secondary flex items-center gap-2">
+                    <i data-lucide="code-2" class="text-primary w-8 h-8"></i>
+                    <span>Porto<span class="text-primary">Code</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-slate-600 hover:text-primary font-medium transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-slate-600 hover:text-primary font-medium transition-colors">Tentang</a>
+                    <a href="#keahlian" class="text-slate-600 hover:text-primary font-medium transition-colors">Keahlian</a>
+                    <a href="#portofolio" class="text-slate-600 hover:text-primary font-medium transition-colors">Portofolio</a>
+                    <a href="#kontak" class="text-slate-600 hover:text-primary font-medium transition-colors">Kontak</a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 absolute w-full left-0 top-16 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center flex flex-col">
+                <a href="#beranda" class="block px-3 py-2 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">Beranda</a>
+                <a href="#tentang" class="block px-3 py-2 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">Tentang</a>
+                <a href="#keahlian" class="block px-3 py-2 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">Keahlian</a>
+                <a href="#portofolio" class="block px-3 py-2 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">Portofolio</a>
+                <a href="#kontak" class="block px-3 py-2 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="pt-12 pb-20 md:pt-40 md:pb-28 px-4 overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12">
+            <div class="flex-1 text-center md:text-left fade-in">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-primary font-semibold text-sm mb-4">
+                    Guru TIK & Tutor Coding
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-3xl font-bold text-dark leading-tight mb-6">
+                    Halo! Saya <span class="text-primary">Ardiana Abdul Gumelar</span><br>
+                    <span id="typing-text" class="text-slate-500 text-3xl md:text-4xl typing-cursor"></span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto md:mx-0">
+                    Berdedikasi untuk mengenalkan dunia teknologi dan pemrograman kepada siswa SD, SMP dan SMA. Membangun logika, kreativitas, dan solusi masa depan.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#portofolio" class="px-8 py-3 bg-primary text-white font-medium rounded-lg shadow-lg shadow-blue-500/30 hover:bg-blue-600 hover:-translate-y-1 transition-all duration-300 text-center">
+                        Lihat Karya Saya
+                    </a>
+                    <a href="#kontak" class="px-8 py-3 bg-white text-slate-700 font-medium rounded-lg border border-slate-200 shadow-sm hover:bg-slate-50 hover:-translate-y-1 transition-all duration-300 text-center flex justify-center items-center gap-2">
+                        Hubungi Saya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex-1 relative fade-in">
+                <!-- Decorative background elements -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary to-cyan-400 rounded-full blur-3xl opacity-20 transform scale-110 -z-10"></div>
+                <div class="relative w-72 h-72 md:w-96 md:h-96 mx-auto">?
+                    <img src="https://onlinetools.com/images/random/illustrations/pick-random-item.png" alt="Foto Profil Guru" class="rounded-3xl object-cover w-full h-full shadow-2xl border-4 border-white">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                        <div class="bg-green-100 p-2 rounded-full text-green-600">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Pengalaman</p>
+                            <p class="text-sm font-bold text-dark">3+ Tahun Mengajar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="py-20 bg-white px-4">
+        <div class="max-w-6xl mx-auto fade-in">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Tentang Saya</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-secondary mb-4">Mendidik Generasi Digital</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Sebagai seorang Guru TIK dan Tutor Coding, saya percaya bahwa pemrograman bukan hanya tentang menulis baris kode, melainkan tentang <strong>memecahkan masalah</strong> dan <strong>berpikir kritis</strong>.
+                    </p>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Fokus saya adalah menciptakan lingkungan belajar yang interaktif, menyenangkan, dan relevan dengan industri saat ini untuk siswa SD, SMP dan SMA. Untuk tingkat SD Pembelajaran coding di mulai dari pembuatan <strong>game edukasi</strong>. Selanjutnya tingkat SMP lanjut SMA <strong>dasar-dasar web development dan logika pemrograman lainnya</strong>, saya membimbing mereka langkah demi langkah.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl">
+                            <h4 class="text-primary font-bold text-3xl mb-1">200+</h4>
+                            <p class="text-sm text-slate-600 font-medium">Siswa Diajar</p>
+                        </div>
+                        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl">
+                            <h4 class="text-primary font-bold text-3xl mb-1">50+</h4>
+                            <p class="text-sm text-slate-600 font-medium">Proyek Siswa</p>
+                        </div>
+                    </div>
+                </div>              
+                <div class="relative rounded-2xl overflow-hidden shadow-lg group">
+                    <img src="kelas.jpeg" alt="Mengajar di Kelas" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent flex items-end p-6">
+                        <p class="text-white font-medium">Suasana Kelas Coding MI Mahadul Qur'an Boyolali</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian Section -->
+    <section id="keahlian" class="py-20 bg-slate-50 px-4">
+        <div class="max-w-6xl mx-auto fade-in">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Keahlian & Teknologi</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Materi dan teknologi yang saya kuasai dan ajarkan kepada para siswa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
+                    <div class="w-14 h-14 bg-orange-100 text-orange-500 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                        <i data-lucide="file-code-2" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-2">Web Dasar</h3>
+                    <p class="text-slate-600 text-sm">HTML5, CSS3, dan dasar JavaScript. Fundamental penting untuk membuat struktur website.</p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
+                    <div class="w-14 h-14 bg-yellow-100 text-yellow-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <i data-lucide="braces" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-2">Python & Logika</h3>
+                    <p class="text-slate-600 text-sm">Mengajarkan algoritma dan logika pemrograman dasar menggunakan bahasa Python yang mudah dipahami.</p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-500 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i data-lucide="monitor-play" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-2">Game Edukasi</h3>
+                    <p class="text-slate-600 text-sm">Pembuatan game interaktif menggunakan Scratch dan Construct untuk siswa tingkat pemula (SMP).</p>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-500 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-2">Mentoring</h3>
+                    <p class="text-slate-600 text-sm">Pendekatan pedagogi yang tepat untuk remaja, project-based learning, dan kurikulum merdeka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portofolio Section -->
+    <section id="portofolio" class="py-20 bg-white px-4">
+        <div class="max-w-6xl mx-auto fade-in">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark mb-4">Portofolio & Proyek</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Beberapa proyek yang saya kembangkan, baik untuk keperluan sekolah maupun proyek mandiri hasil bimbingan siswa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Proyek Web Sekolah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full text-primary">Web App</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">Sistem Informasi Ekstrakurikuler</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">Aplikasi berbasis web untuk memudahkan siswa memilih dan melihat jadwal ekstrakurikuler di sekolah secara realtime.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">HTML/CSS</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">PHP</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">MySQL</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-primary hover:text-secondary">
+                            Lihat Detail <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="relative w-full" style="padding-top: 82.9%"> <!-- rasio 402/485 -->
+                            <iframe
+                                   src="https://scratch.mit.edu/projects/1329536497/"
+                                   allowtransparency="true"
+                                   frameborder="0"
+                                   scrolling="no"
+                                   allowfullscreen
+                                   class="absolute inset-0 w-full h-full rounded-lg"
+                               ></iframe>                        
+                            </div>
+                        <!-- <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Game Edukasi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"> -->
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full text-purple-500">Game/Modul</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">Game Petualangan Logika</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">Game interaktif menggunakan Scratch yang dirancang sebagai bahan ajar pendamping materi logika percabangan untuk siswa SMP.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">Scratch</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">Edu-Game</span>
+                        </div>
+                          
+                        <a href="" class="inline-flex items-center text-sm font-semibold text-primary hover:text-secondary">
+                            Lihat Detail <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web Portofolio Siswa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full text-green-500">Mentoring</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">Galeri Karya Siswa SMA</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">Platform pameran karya digital akhir semester milik siswa kelas 12, yang dikembangkan bersama tim ekskul IT.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">Tailwind CSS</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-500 text-xs rounded-md">JavaScript</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-primary hover:text-secondary">
+                            Lihat Detail <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Kontak -->
+    <section id="kontak" class="py-20 bg-dark text-white px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Tertarik Berkolaborasi atau Mengundang Saya Mengajar?</h2>
+            <p class="text-slate-300 mb-10 text-lg">
+                Saya selalu terbuka untuk peluang mengajar, kolaborasi proyek sekolah, atau menjadi mentor coding *private*.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6 mb-12">
+                <a href="aridianaabdul@gmail.com" class="flex items-center justify-center gap-3 bg-white text-dark px-8 py-4 rounded-xl font-bold hover:bg-slate-100 hover:scale-105 transition-transform">
+                    <i data-lucide="mail" class="w-5 h-5 text-primary"></i> Email Saya
+                </a>
+                <a href="https://wa.me/6283827209222" target="_blank" class="flex items-center justify-center gap-3 bg-green-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-600 hover:scale-105 transition-transform shadow-lg shadow-green-500/20">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+                </a>
+            </div>
+
+            <div class="flex justify-center gap-6">
+                <a href="#" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:bg-primary hover:text-white transition-colors">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:bg-primary hover:text-white transition-colors">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:bg-primary hover:text-white transition-colors">
+                    <i data-lucide="youtube" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 text-center px-4">
+        <p class="text-slate-400 text-sm">
+            &copy; <span id="year"></span> Ardiana Abdul Gumelar - Portofolio Guru TIK.
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Set Current Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('bg-white/80');
+                navbar.classList.add('bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-white/80');
+            }
+        });
+
+        // Simple Typing Effect for Hero Section
+        const textArray = ["Developer Web", "Elite Educator Coding", "Tech Enthusiast"];
+        let textIndex = 0;
+        let charIndex = 0;
+        const typingElement = document.getElementById('typing-text');
+        
+        function type() {
+            if (charIndex < textArray[textIndex].length) {
+                typingElement.textContent += textArray[textIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 100);
+            } else {
+                setTimeout(erase, 2000);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typingElement.textContent = textArray[textIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, 50);
+            } else {
+                textIndex = (textIndex + 1) % textArray.length;
+                setTimeout(type, 500);
+            }
+        }
+        
+        // Start typing effect on load
+        setTimeout(type, 1000);
+
+        // Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Stop observing once visible
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
